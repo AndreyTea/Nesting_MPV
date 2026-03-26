@@ -1,0 +1,124 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nesting MVP Demo</title>
+    <link rel="stylesheet" href="styles.css" />
+    <!-- XLSX parser for Excel uploads -->
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="logo">Nesting MVP · Листовой металл</div>
+      <nav class="tabs header-tabs">
+        <button class="tab-btn active" data-screen="screen-main">Главный экран</button>
+        <button class="tab-btn" data-screen="screen-materials">Материалы</button>
+        <button class="tab-btn" data-screen="screen-layouts">Выполнение заказов</button>
+        <button class="tab-btn" data-screen="screen-layouts2">Карта раскроя</button>
+      </nav>
+    </header>
+
+  <main class="screens">
+      <section id="screen-main" class="screen active">
+        <div class="panel" id="main-controls">
+          <div class="controls-row">
+            <button id="login-btn" class="btn ghost">Войти</button>
+            <label class="role-label">Роль:</label>
+            <select id="role-select" class="role-select" disabled>
+              <option value="">Не авторизован</option>
+              <option>Технологический отдел</option>
+              <option>Отдел закупки</option>
+              <option>Руководитель</option>
+              <option>СисАдмин</option>
+            </select>
+            <button id="sortament-btn" class="btn ghost" onclick="document.getElementById('sortament-input').click()">Загрузить сортамент</button>
+            <input id="sortament-input" type="file" accept=".xlsx,.xls" hidden />
+            <button id="upload-btn" class="btn ghost" disabled onclick="document.getElementById('file-input').click()">Загрузить данные</button>
+            <input id="file-input" type="file" accept=".json,.xlsx,.xls" hidden />
+            <span class="spacer"></span>
+            <button id="export-btn" class="btn ghost">Выгрузить Excel</button>
+          </div>
+          <div class="file-info" id="data-file-info">Файл не загружен</div>
+        </div>
+        <div class="panel" id="limit-controls">
+          <div class="controls-row">
+            <label class="role-label">Технологические ограничения:</label>
+            <label>Толщина до:</label>
+            <input id="limit-thickness" type="number" min="0" step="1" value="45" class="limit-input" />
+            <label>Длина листа, мм:</label>
+            <input id="limit-length" type="number" min="0" step="10" value="3000" class="limit-input" />
+            <label>Ширина листа, мм:</label>
+            <input id="limit-width" type="number" min="0" step="10" value="2000" class="limit-input" />
+          </div>
+        </div>
+        <div class="panel" id="main-kpi"></div>
+        <div class="panel" id="main-alerts"></div>
+        <div class="panel" id="main-actions"></div>
+      </section>
+
+      <section id="screen-materials" class="screen">
+        <div class="panel" id="materials-stock"></div>
+        <div class="panel" id="materials-proc"></div>
+      </section>
+
+      <section id="screen-layouts" class="screen">
+        <div class="panel filters-row" id="execution-filters">
+          <div class="selector">
+            <label for="order-filter">Коммерческий заказ:</label>
+            <select id="order-filter">
+              <option value="">Все заказы</option>
+            </select>
+          </div>
+          <div class="selector">
+            <label for="layout-select">Лист металла:</label>
+            <select id="layout-select"></select>
+          </div>
+          <button id="btn-print" class="btn ghost small">Задание на раскрой (PDF)</button>
+        </div>
+        <div class="panel" id="metrics"></div>
+        <div class="panel execution-details" id="execution-details"></div>
+      </section>
+
+      <section id="screen-layouts2" class="screen">
+        <div class="layout layout-visual-legend">
+          <div class="left-col">
+            <div class="panel kpi-compact" id="metrics2"></div>
+            <div class="panel legend-panel">
+              <div class="legend" id="legend2"></div>
+            </div>
+          </div>
+          <div class="panel viewer">
+            <div class="viewer-header">
+              <div class="selector">
+                <label for="order-filter-2">Коммерческий заказ:</label>
+                <select id="order-filter-2">
+                  <option value="">Все заказы</option>
+                </select>
+              </div>
+              <div class="selector">
+                <label for="layout-select-2">Карта:</label>
+                <select id="layout-select-2"></select>
+                <label for="canvas-zoom-2">Масштаб:</label>
+                <select id="canvas-zoom-2">
+                  <option value="1">100%</option>
+                  <option value="1.5">150%</option>
+                  <option value="2">200%</option>
+                  <option value="2.5" selected>250%</option>
+                  <option value="3">300%</option>
+                </select>
+              </div>
+            </div>
+            <div class="canvas-wrap">
+              <svg id="sheet-canvas2" role="img" aria-label="Карта раскроя"></svg>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
+
